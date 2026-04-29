@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prayaas — Find a Topic. Start Speaking.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=DM+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ── SPLASH ── -->
+  <div id="splash">
+    <div class="splash-bg"></div>
+    <div class="splash-logo sp-logo">
+      <div class="splash-glow"></div>
+      <img id="splash-img" src="logo.jpg" alt="Prayaas" />
+    </div>
+    <div class="splash-name sp-name">Prayaas<span class="dot">.</span></div>
+    <div class="splash-tag sp-tag">Find a Topic. Start Speaking.</div>
+    <div class="splash-loader sp-load">
+      <div class="dot-pulse" style="animation-delay:0s"></div>
+      <div class="dot-pulse" style="animation-delay:0.18s"></div>
+      <div class="dot-pulse" style="animation-delay:0.36s"></div>
+    </div>
+    <div class="splash-estd">ESTD 1993</div>
+  </div>
+
+  <!-- ── APP ── -->
+  <div id="app" style="display:none;">
+
+    <!-- NAV -->
+    <nav id="nav">
+      <div class="nav-left">
+        <img id="nav-logo" src="logo.jpg" alt="Prayaas" class="nav-logo-img" />
+        <span id="topic-count" class="nav-count"></span>
+      </div>
+      <div class="tab-switcher">
+        <button class="tab-btn active" data-tab="home">Home</button>
+        <button class="tab-btn" data-tab="ai">Ask AI</button>
+        <button class="tab-btn" data-tab="browse">Browse</button>
+      </div>
+    </nav>
+
+    <!-- HOME TAB -->
+    <div id="tab-home" class="tab-content active">
+      <div class="page-inner">
+        <h1 class="page-title">Find today's topic</h1>
+        <p class="page-sub" id="home-sub"></p>
+
+        <!-- AI Banner -->
+        <div class="ai-banner card-hover" id="ai-banner">
+          <div class="ai-banner-text">
+            <div class="ai-banner-title">Ask AI for a topic</div>
+            <div class="ai-banner-desc">Suggest topics, answer questions, give discussion tips — just ask anything</div>
+          </div>
+          <span class="ai-banner-arrow">→</span>
+        </div>
+
+        <!-- Random -->
+        <p class="section-label">Random Pick</p>
+        <button class="primary-btn" id="random-btn">
+          <span>⊞</span> Pick random topic
+        </button>
+
+        <div id="random-card-wrap"></div>
+
+        <p class="section-label" style="margin-top:24px;">Categories</p>
+        <div class="cat-grid" id="home-cat-grid"></div>
+      </div>
+    </div>
+
+    <!-- AI TAB -->
+    <div id="tab-ai" class="tab-content">
+      <div class="ai-wrap">
+        <div id="chat-scroll" class="chat-scroll">
+          <!-- empty state -->
+          <div id="ai-empty">
+            <h1 class="page-title">Ask AI</h1>
+            <p class="page-sub">Ask anything — suggest a topic, explain a discussion, give English tips, or answer
+              questions about this app.</p>
+            <p class="section-label" style="margin-bottom:10px;">Try asking</p>
+            <div id="quick-prompts" class="quick-list"></div>
+          </div>
+          <!-- messages rendered here -->
+          <div id="chat-messages"></div>
+          <div id="chat-end"></div>
+        </div>
+        <div class="input-bar">
+          <button id="clear-chat" class="clear-btn" style="display:none;">Clear conversation</button>
+          <div class="input-row">
+            <textarea id="chat-input" placeholder='"Easy topic for new members" or "career debate chahiye"…'
+              rows="2"></textarea>
+            <button id="send-btn" class="primary-btn send-btn" disabled>Send</button>
+          </div>
+          <p class="input-hint">Enter to send · Shift+Enter new line</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- BROWSE TAB -->
+    <div id="tab-browse" class="tab-content">
+      <div class="page-inner" id="browse-inner">
+        <!-- rendered by JS -->
+      </div>
+    </div>
+
+  </div>
+
+  <script src="main.js"></script>
+</body>
+
+</html>
